@@ -1,0 +1,8 @@
+<%- include("../partials/header", { pageTitle: "Admin dashboard" }) %>
+<div class="admin-shell">
+  <aside class="admin-side"><div class="admin-side-title">ADMIN PANEL</div>
+    <a href="/admin">▦ Overview</a><a href="/admin/packages">▣ Packages</a><a href="/admin/gallery">▧ Gallery</a><a href="/admin/reviews">★ Reviews</a><a href="/admin/enquiries">♙ Enquiries</a><a href="/admin/settings">⚙ Website settings</a><a href="/admin/password">♧ Change password</a>
+    <form action="/logout" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="side-logout">Log out</button></form>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-topline"><span>Welcome, <b><%= admin.username %></b></span><a href="/" target="_blank" rel="noopener">View public website ↗</a></div>

@@ -1,0 +1,14 @@
+<%- include("layout-top") %>
+<p class="eyebrow">SITE CUSTOMISATION</p><h1>Website settings</h1><p class="muted">Update business contact information and the homepage text.</p>
+<form class="admin-panel edit-form" action="/admin/settings" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="form-grid"><label>Business name<input name="business_name" value="<%= settings.business_name %>"></label><label>Owner / operator<input name="operator" value="<%= settings.operator %>"></label></div>
+  <div class="form-grid"><label>Phone<input name="phone" value="<%= settings.phone %>"></label><label>WhatsApp number (country code, no +)<input name="whatsapp" value="<%= settings.whatsapp %>"></label></div>
+  <div class="form-grid"><label>Email<input name="email" type="email" value="<%= settings.email %>"></label><label>Address<input name="address" value="<%= settings.address %>"></label></div>
+  <label>Instagram URL<input name="instagram" value="<%= settings.instagram %>"></label>
+  <hr><h2>Homepage content</h2>
+  <label>Hero heading<input name="hero_title" value="<%= settings.hero_title %>"></label>
+  <label>Hero description<textarea name="hero_text" rows="3"><%= settings.hero_text %></textarea></label>
+  <label>About text<textarea name="about_text" rows="4"><%= settings.about_text %></textarea></label>
+  <button class="btn">Save website settings</button>
+</form>
+<%- include("layout-bottom") %>

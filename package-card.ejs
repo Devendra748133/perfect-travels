@@ -1,0 +1,4 @@
+<article class="package-card">
+  <a class="package-image" href="/package/<%= pkg.slug %>"><img src="<%= pkg.image || '/uploads/logo.jpg' %>" alt="<%= pkg.title %>"><span><%= pkg.duration %></span></a>
+  <div class="package-body"><h3><a href="/package/<%= pkg.slug %>"><%= pkg.title %></a></h3><p><%= pkg.short_description %></p><div class="package-bottom"><strong>₹<%= Number(pkg.price).toLocaleString("en-IN") %> <small>/ person</small></strong><a class="text-link" href="/package/<%= pkg.slug %>">View details →</a></div></div>
+</article>

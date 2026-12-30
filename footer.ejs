@@ -1,0 +1,11 @@
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div><b><%= settings.business_name %></b><p><%= settings.address %></p></div>
+    <div><a href="tel:<%= settings.phone %>">Call: <%= settings.phone %></a><br><a href="mailto:<%= settings.email %>"><%= settings.email %></a></div>
+    <div><a href="/packages">Tour packages</a><br><a href="/gallery">Gallery</a></div>
+  </div>
+  <div class="wrap copyright">© <%= new Date().getFullYear() %> <%= settings.business_name %>. Package details and prices must be confirmed before booking.</div>
+</footer>
+<a class="whatsapp-float" href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener">WhatsApp</a>
+<script src="/js/site.js"></script>
+</body></html>

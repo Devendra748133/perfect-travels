@@ -1,0 +1,11 @@
+<%- include("partials/header", { pageTitle: "All tour packages" }) %>
+<section class="page-banner"><div class="wrap"><p class="eyebrow">CHOOSE YOUR NEXT JOURNEY</p><h1>All tour packages</h1><p>Explore available journeys and contact us to confirm dates, prices and seats.</p></div></section>
+<section class="section wrap">
+  <div class="search-row"><input id="packageSearch" type="search" placeholder="Search destination or package..."><span id="packageCount"><%= packages.length %> packages</span></div>
+  <div class="cards" id="packageCards">
+    <% packages.forEach(pkg => { %><%- include("partials/package-card", { pkg }) %><% }) %>
+  </div>
+  <% if (!packages.length) { %><p class="empty">No packages have been published yet. Please contact us for upcoming tours.</p><% } %>
+</section>
+<section class="section soft"><div class="wrap"><h2>Need help choosing a tour?</h2><p>Send your travel dates and group size. We will help you with the details.</p><a class="btn" href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener">Enquire on WhatsApp</a></div></section>
+<%- include("partials/footer") %>
