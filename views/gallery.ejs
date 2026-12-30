@@ -1,0 +1,6 @@
+<%- include("partials/header", { pageTitle: "Travel gallery" }) %>
+<section class="page-banner"><div class="wrap"><p class="eyebrow">MEMORIES FROM THE ROAD</p><h1>Travel gallery</h1><p>Moments and places from our journeys.</p></div></section>
+<section class="section wrap"><div class="gallery-wall">
+  <% gallery.forEach(photo => { %><figure><img src="<%= photo.image %>" alt="<%= photo.title || 'Travel photograph' %>"><figcaption><%= photo.title %></figcaption></figure><% }) %>
+</div><% if (!gallery.length) { %><p class="empty">Photos will be added soon.</p><% } %></section>
+<%- include("partials/footer") %>

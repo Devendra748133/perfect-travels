@@ -1,0 +1,9 @@
+<%- include("layout-top") %>
+<p class="eyebrow">CUSTOMER FEEDBACK</p><h1>Reviews and ratings</h1><p class="muted">Approve reviews before they appear publicly. You can also hide or delete them.</p>
+<div class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Rating</th><th>Review</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+<% reviews.forEach(item => { %><tr><td><b><%= item.customer_name %></b><small class="table-sub"><%= item.created_at %></small></td><td class="stars"><%= "★".repeat(item.rating) %></td><td class="review-text"><%= item.review_text %></td><td><%= item.approved ? "Published" : "Pending" %></td><td class="actions-cell">
+<% if (!item.approved) { %><form method="post" action="/admin/reviews/<%= item.id %>/approve"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="small-btn">Approve</button></form><% } else { %><form method="post" action="/admin/reviews/<%= item.id %>/hide"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="small-btn">Hide</button></form><% } %>
+<form method="post" action="/admin/reviews/<%= item.id %>/delete" onsubmit="return confirm('Delete this review?')"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="small-btn danger">Delete</button></form></td></tr><% }) %>
+<% if (!reviews.length) { %><tr><td colspan="5">No reviews received yet.</td></tr><% } %>
+</tbody></table></div></div>
+<%- include("layout-bottom") %>

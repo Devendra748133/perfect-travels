@@ -1,0 +1,7 @@
+<%- include("layout-top") %>
+<div class="admin-heading"><div><p class="eyebrow">TOUR CONTENT</p><h1>Manage packages</h1><p class="muted">Add, edit, publish, hide or delete tour packages.</p></div><a class="btn" href="/admin/packages/new">+ Add package</a></div>
+<div class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Package</th><th>Price</th><th>Duration</th><th>Visibility</th><th>Actions</th></tr></thead><tbody>
+<% packages.forEach(pkg => { %><tr><td><b><%= pkg.title %></b><small class="table-sub"><%= pkg.slug %></small></td><td>₹<%= Number(pkg.price).toLocaleString("en-IN") %></td><td><%= pkg.duration %></td><td><%= pkg.active ? "Published" : "Hidden" %></td><td class="actions-cell"><a class="small-btn" href="/admin/packages/<%= pkg.id %>/edit">Edit</a><form method="post" action="/admin/packages/<%= pkg.id %>/delete" onsubmit="return confirm('Delete this package?')"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="small-btn danger">Delete</button></form></td></tr><% }) %>
+<% if (!packages.length) { %><tr><td colspan="5">No packages yet. Add your first package.</td></tr><% } %>
+</tbody></table></div></div>
+<%- include("layout-bottom") %>

@@ -1,0 +1,10 @@
+<%- include("layout-top") %>
+<p class="eyebrow">WEBSITE CONTROL CENTRE</p><h1>Dashboard overview</h1><p class="muted">Manage your website, packages and customer enquiries from one place.</p>
+<div class="stat-grid"><div class="stat-card"><small>Total packages</small><strong><%= stats.packages %></strong><a href="/admin/packages">Manage packages →</a></div><div class="stat-card"><small>Total enquiries</small><strong><%= stats.enquiries %></strong><a href="/admin/enquiries">View enquiries →</a></div><div class="stat-card"><small>New enquiries</small><strong><%= stats.newEnquiries %></strong><a href="/admin/enquiries">Follow up →</a></div><div class="stat-card"><small>Reviews awaiting approval</small><strong><%= stats.reviews %></strong><a href="/admin/reviews">Review feedback →</a></div></div>
+<section class="admin-panel"><div class="section-head"><h2>Recent customer enquiries</h2><a class="text-link" href="/admin/enquiries">See all</a></div>
+  <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Destination</th><th>Mobile</th><th>Status</th><th>Date</th></tr></thead><tbody>
+  <% latest.forEach(item => { %><tr><td><%= item.customer_name %></td><td><%= item.destination %></td><td><%= item.mobile %></td><td><span class="status"><%= item.status %></span></td><td><%= item.created_at %></td></tr><% }) %>
+  <% if (!latest.length) { %><tr><td colspan="5">No enquiries received yet.</td></tr><% } %>
+  </tbody></table></div>
+</section>
+<%- include("layout-bottom") %>

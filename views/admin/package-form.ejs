@@ -1,0 +1,18 @@
+<%- include("layout-top") %>
+<p class="eyebrow">PACKAGE EDITOR</p><h1><%= pkg ? "Edit package" : "Add a new package" %></h1>
+<form class="admin-panel edit-form" action="/admin/packages/save" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>"><% if (pkg) { %><input type="hidden" name="id" value="<%= pkg.id %>"><input type="hidden" name="existing_image" value="<%= pkg.image %>"><% } %>
+  <div class="form-grid"><label>Package title *<input name="title" required value="<%= pkg ? pkg.title : '' %>"></label><label>URL slug (optional)<input name="slug" value="<%= pkg ? pkg.slug : '' %>" placeholder="auto-generated-from-title"></label></div>
+  <div class="form-grid"><label>Duration<input name="duration" value="<%= pkg ? pkg.duration : '' %>" placeholder="e.g. 4 Days / 3 Nights"></label><label>Price per person (₹)<input name="price" type="number" min="0" step="1" value="<%= pkg ? pkg.price : 0 %>" required></label></div>
+  <label>Short description<textarea name="short_description" rows="2"><%= pkg ? pkg.short_description : '' %></textarea></label>
+  <label>Full description<textarea name="description" rows="5"><%= pkg ? pkg.description : '' %></textarea></label>
+  <label>Tour itinerary (one day / step per line)<textarea name="itinerary" rows="7"><%= pkg ? pkg.itinerary : '' %></textarea></label>
+  <div class="form-grid"><label>What's included<textarea name="inclusions" rows="5"><%= pkg ? pkg.inclusions : '' %></textarea></label><label>What's not included<textarea name="exclusions" rows="5"><%= pkg ? pkg.exclusions : '' %></textarea></label></div>
+  <label>Booking notes / terms<textarea name="booking_notes" rows="4"><%= pkg ? pkg.booking_notes : '' %></textarea></label>
+  <label>Brochure PDF URL (optional)<input name="pdf_url" value="<%= pkg ? pkg.pdf_url : '' %>"></label>
+  <label>Package photograph (JPG, PNG, WEBP, GIF; max 5 MB)<input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+  <% if (pkg && pkg.image) { %><img class="current-image" src="<%= pkg.image %>" alt="Current package image"><% } %>
+  <div class="check-row"><label><input type="checkbox" name="featured" value="1" <%= pkg && pkg.featured ? "checked" : "" %>> Show as featured</label><label><input type="checkbox" name="active" value="1" <%= !pkg || pkg.active ? "checked" : "" %>> Publish on website</label></div>
+  <div class="actions"><button class="btn">Save package</button><a class="btn btn-muted" href="/admin/packages">Cancel</a></div>
+</form>
+<%- include("layout-bottom") %>

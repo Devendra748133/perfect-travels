@@ -1,0 +1,46 @@
+<%- include("partials/header", { pageTitle: "Home" }) %>
+<section class="hero" aria-label="Featured travel destinations">
+  <div class="hero-slides" aria-hidden="true">
+    <% if (gallery && gallery.length) { %>
+      <% gallery.slice(0, 8).forEach((photo, index) => { %>
+        <img class="hero-slide <%= index === 0 ? 'active' : '' %>" src="<%= photo.image %>" alt="" loading="<%= index === 0 ? 'eager' : 'lazy' %>">
+      <% }) %>
+    <% } else { %>
+      <img class="hero-slide active" src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=2000&q=85" alt="">
+      <img class="hero-slide" src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=2000&q=85" alt="">
+      <img class="hero-slide" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85" alt="">
+    <% } %>
+  </div>
+  <div class="hero-shade"></div>
+  <div class="hero-copy wrap">
+    <p class="eyebrow" data-i18n="hero_eyebrow">PILGRIMAGE · FAMILY TOURS · GROUP TRAVEL</p>
+    <h1><%= settings.hero_title %></h1>
+    <p><%= settings.hero_text %></p>
+    <div class="actions"><a class="btn" href="/packages" data-i18n="explore_packages">Explore tour packages</a><a class="btn btn-light" href="#contact" data-i18n="contact_us">Contact us</a></div>
+    <small class="hero-location"><span data-i18n="based_in">Based in</span> <%= settings.address %></small>
+  </div>
+  <div class="hero-indicator" aria-hidden="true"><span></span></div>
+</section>
+<section class="wrap value-row">
+  <div><b data-i18n="thoughtful_planning">Thoughtful planning</b><span data-i18n="clear_information">Clear tour information</span></div>
+  <div><b data-i18n="personal_assistance">Personal assistance</b><span data-i18n="talk_team">Talk directly with our team</span></div>
+  <div><b data-i18n="group_journeys">Group journeys</b><span data-i18n="upcoming_departures">Ask about upcoming departures</span></div>
+</section>
+<section class="section wrap">
+  <div class="section-head"><div><p class="eyebrow" data-i18n="explore">EXPLORE</p><h2 data-i18n="featured_packages">Featured tour packages</h2></div><a class="text-link" href="/packages" data-i18n="view_all_packages">View all packages →</a></div>
+  <div class="cards"><% packages.forEach(pkg => { %><%- include("partials/package-card", { pkg }) %><% }) %></div>
+</section>
+<section class="split-banner"><div class="split-photo"></div><div class="split-copy"><p class="eyebrow" data-i18n="plan_together">LET'S PLAN TOGETHER</p><h2 data-i18n="memorable_journey">Your next memorable journey starts here.</h2><p data-i18n="journey_description">Tell us your destination and preferred dates. Our team will help you understand the available travel options.</p><a class="btn" href="/packages" data-i18n="find_tour">Find a tour</a></div></section>
+<section class="section wrap"><div class="section-head"><div><p class="eyebrow" data-i18n="travel_moments">TRAVEL MOMENTS</p><h2 data-i18n="gallery">Gallery</h2></div><a class="text-link" href="/gallery" data-i18n="see_all_photos">See all photos →</a></div>
+  <div class="gallery-preview"><% gallery.forEach(photo => { %><a href="/gallery"><img src="<%= photo.image %>" alt="<%= photo.title || 'Perfect Travels journey' %>"></a><% }) %></div>
+</section>
+<section class="reviews-section"><div class="wrap"><p class="eyebrow" data-i18n="customer_experiences">CUSTOMER EXPERIENCES</p><h2 data-i18n="customer_reviews">What our customers tell about us</h2>
+  <% if (reviews.length) { %><div class="cards review-cards"><% reviews.forEach(review => { %><article class="review-card"><div class="stars"><%= "★".repeat(review.rating) %><%= "☆".repeat(5-review.rating) %></div><p>“<%= review.review_text %>”</p><b><%= review.customer_name %></b></article><% }) %></div><% } else { %><p class="muted" data-i18n="no_reviews">Customer reviews will appear here after they are approved by the administrator.</p><% } %>
+  <a class="text-link" href="#write-review" data-i18n="share_experience">Share your experience →</a>
+  <form id="write-review" class="review-form" action="/review" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><h3 data-i18n="share_review">Share your review</h3>
+    <div class="form-grid"><label><span data-i18n="your_name">Your name</span><input name="customer_name" required maxlength="120"></label><label><span data-i18n="rating">Rating</span><select name="rating"><option value="5" data-i18n="excellent">5 - Excellent</option><option value="4" data-i18n="very_good">4 - Very good</option><option value="3" data-i18n="good">3 - Good</option><option value="2" data-i18n="fair">2 - Fair</option><option value="1" data-i18n="poor">1 - Poor</option></select></label></div>
+    <label><span data-i18n="your_feedback">Your feedback</span><textarea name="review_text" required maxlength="1500"></textarea></label><button class="btn" data-i18n="submit_review">Submit review</button>
+  </form></div></section>
+<section class="section wrap about-home"><p class="eyebrow" data-i18n="about_perfect">ABOUT PERFECT TRAVELS</p><h2 data-i18n="travel_with_care">Travel with care, from planning to return.</h2><p class="about-copy"><%= settings.about_text %></p><p class="muted" data-i18n="contact_confirmation">Contact our team to confirm current departure dates, package inclusions and booking terms.</p></section>
+<section class="contact-strip" id="contact"><div class="wrap"><h2 data-i18n="ready_trip">Ready to plan your trip?</h2><p><span data-i18n="call">Call</span> <b><%= settings.phone %></b> <span data-i18n="or_email">or email</span> <b><%= settings.email %></b>.</p><a class="btn btn-light" href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener" data-i18n="whatsapp">Chat on WhatsApp</a></div></section>
+<%- include("partials/footer") %>

@@ -1,0 +1,10 @@
+<%- include("partials/header", { pageTitle: "Administrator login" }) %>
+<section class="login-area"><form class="login-card" action="/login" method="post">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <p class="eyebrow">RESTRICTED ACCESS</p><h1>Admin login</h1><p class="muted">Sign in to manage the Perfect Travels website.</p>
+  <label>Username<input name="username" autocomplete="username" required autofocus></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="btn full">Login to dashboard</button>
+  <small>Only authorised administrators can access this area.</small>
+</form></section>
+<%- include("partials/footer") %>
