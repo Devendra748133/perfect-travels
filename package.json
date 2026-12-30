@@ -1,12 +1,8 @@
-
 {
   "name": "perfect-travels-platform",
   "version": "1.0.0",
   "description": "Editable multi-page travel agency website with admin dashboard",
   "main": "server.js",
-  "engines": {
-    "node": "22.x"
-  },
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
