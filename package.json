@@ -1,3 +1,7 @@
+"engines": {
+  "node": "22.x"
+},
+
 {
   "name": "perfect-travels-platform",
   "version": "1.0.0",
